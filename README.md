@@ -5,9 +5,26 @@
 ## Description
 **ForceOIDCLogin** is a Matomo plugin that enforces exclusive authentication through OpenID Connect (OIDC), disabling the standard username and password login. This plugin is ideal for organizations implementing centralized identity management and Single Sign-On (SSO) solutions.
 
-Only tested with https://plugins.matomo.org/RebelOIDC.
+This plugin integrates with [RebelOIDC](https://plugins.matomo.org/RebelOIDC).
 
 Make sure `Disable direct login url` is unchecked.
+
+## Compatibility
+
+Version 6.x targets Matomo 6 (including betas from `6.0.0-b1`) and requires PHP 8.1 or later. For Matomo 5, use ForceOIDCLogin 0.1.2.
+
+An active, configured RebelOIDC version compatible with Matomo 6 is also required. Updating ForceOIDCLogin does not make an older RebelOIDC release compatible. End-to-end compatibility with Matomo 6 and RebelOIDC has not yet been verified.
+
+The Matomo requirements follow the [official migration guide](https://developer.matomo.org/guides/migrate-matomo-5-to-6).
+
+Before deploying this version, verify the following in a Matomo 6 test installation:
+
+- An anonymous visit redirects to the configured OIDC provider.
+- The OIDC callback completes login without a redirect loop.
+- Authenticated users can navigate Matomo without being redirected.
+- Logout and subsequent login work as expected.
+- `index.php?module=Login&action=login&normal=1` displays the standard login form.
+- Any API calls and public routes used by your installation behave as required; this plugin redirects anonymous dispatched requests unless they target RebelOIDC or include the bypass parameter.
 
 ---
 

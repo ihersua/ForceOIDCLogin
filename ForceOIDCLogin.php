@@ -14,11 +14,9 @@ class ForceOIDCLogin extends \Piwik\Plugin
         ];
     }
 
-    public function forceOidcEverywhere()
+    public function forceOidcEverywhere($module)
     {
         $isLoggedIn = Piwik::getCurrentUserLogin() !== 'anonymous';
-        $module = Piwik::getModule();
-        $action = Piwik::getAction();
 
         // Detect if we're already in the OIDC flow to avoid redirect loops
         $isOidcFlow = ($module === 'RebelOIDC');

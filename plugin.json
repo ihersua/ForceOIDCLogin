@@ -1,7 +1,7 @@
 {
     "name": "ForceOIDCLogin",
     "description": "Force exclusive OIDC login by redirecting standard login attempts.",
-    "version": "0.1.2",
+    "version": "6.0.0",
     "license": "GPL v3+",
     "theme": false,
     "authors": [
@@ -12,8 +12,8 @@
         }
     ],
     "require": {
-        "php": ">=8.0.0",
-        "matomo": ">=5.0.0-stable,<6.0.0-b1"
+        "php": ">=8.1.0",
+        "matomo": ">=6.0.0-b1,<7.0.0-b1"
     },
     "homepage": "https://github.com/ihersua/ForceOIDCLogin",
     "keywords": ["OIDC", "SSO", "Login", "Authentication"],
