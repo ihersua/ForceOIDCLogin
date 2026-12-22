@@ -1,0 +1,7 @@
+{
+    "ForceOIDCLogin": {
+        "AllowNormalLogin": "Permitir el acceso de emergencia con normal=1",
+        "AllowNormalLoginDescription": "Permite a los usuarios locales de Matomo entrar con su contraseña en ?module=Login&action=login&normal=1. Si se desactiva, esa dirección también redirige al proveedor OIDC.",
+        "AllowNormalLoginHelp": "Si lo desactivas y el proveedor OIDC deja de funcionar, nadie podrá entrar. Para volver a activarlo desde el servidor, añade allowNormalLogin = 1 en la sección [ForceOIDCLogin] de config/config.ini.php."
+    }
+}
