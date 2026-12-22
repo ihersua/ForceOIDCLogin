@@ -23,7 +23,7 @@ Before deploying this version, verify the following in a Matomo 6 test installat
 - The OIDC callback completes login without a redirect loop.
 - Authenticated users can navigate Matomo without being redirected.
 - Logout and subsequent login work as expected.
-- `index.php?module=Login&action=login&normal=1` displays the standard login form.
+- `index.php?module=Login&action=login&normal=1` displays the standard login form, and a local Matomo user can log in with it.
 - Any API calls and public routes used by your installation behave as required; this plugin redirects anonymous dispatched requests unless they target RebelOIDC or include the bypass parameter.
 
 ---
@@ -68,11 +68,15 @@ Before deploying this version, verify the following in a Matomo 6 test installat
   https://<your-matomo-domain>/index.php?module=Login&action=login&normal=1
   ```
 
+  The form is submitted with `normal=1` in its URL as well, so local Matomo users can log in with their password. The "Lost your password?" flow is not covered by the bypass and still redirects to OIDC.
+
 ---
 
 ## 🛡️ Security Considerations
 
 - Limit the use of the `?normal=1` bypass to specific IP addresses using web server rules or additional security layers.
+- Such a rule must cover both GET and POST requests and match the decoded parameter name, since `%6Eormal=1` is equivalent to `normal=1`. The bypass is only accepted in the query string, never in a POST body.
+- Without the bypass parameter, anonymous visitors can only reach RebelOIDC and the static CSS/JavaScript files that the login page needs.
 - Monitor Matomo access logs for usage of the `?normal` parameter.
 - Ensure the `RebelOIDC` plugin is always active to maintain proper login functionality.
 
