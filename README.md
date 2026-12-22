@@ -68,13 +68,23 @@ Before deploying this version, verify the following in a Matomo 6 test installat
   https://<your-matomo-domain>/index.php?module=Login&action=login&normal=1
   ```
 
+  This bypass is enabled by default. To disable it, uncheck **Allow emergency login with normal=1** in *Administration > System > General settings > ForceOIDCLogin*. The address then redirects to OIDC like any other.
+
+  If the bypass is disabled and the OIDC provider stops working, nobody can log in. You can enable it again from the server in `config/config.ini.php`, which takes precedence over the value saved in the interface:
+
+  ```ini
+  [ForceOIDCLogin]
+  allowNormalLogin = 1
+  ```
+
   The form is submitted with `normal=1` in its URL as well, so local Matomo users can log in with their password. The "Lost your password?" flow is not covered by the bypass and still redirects to OIDC.
 
 ---
 
 ## 🛡️ Security Considerations
 
-- Limit the use of the `?normal=1` bypass to specific IP addresses using web server rules or additional security layers.
+- Disable the `?normal=1` bypass in the plugin settings if you do not need it.
+- Otherwise, limit the use of the `?normal=1` bypass to specific IP addresses using web server rules or additional security layers.
 - Such a rule must cover both GET and POST requests and match the decoded parameter name, since `%6Eormal=1` is equivalent to `normal=1`. The bypass is only accepted in the query string, never in a POST body.
 - Without the bypass parameter, anonymous visitors can only reach RebelOIDC and the static CSS/JavaScript files that the login page needs.
 - Monitor Matomo access logs for usage of the `?normal` parameter.

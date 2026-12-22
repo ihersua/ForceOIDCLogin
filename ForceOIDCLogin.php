@@ -1,6 +1,7 @@
 <?php
 namespace Piwik\Plugins\ForceOIDCLogin;
 
+use Piwik\Container\StaticContainer;
 use Piwik\Piwik;
 use Piwik\SettingsPiwik;
 use Piwik\Url;
@@ -65,6 +66,7 @@ class ForceOIDCLogin extends \Piwik\Plugin
      */
     private function isBypassRequested(): bool
     {
-        return !empty($_GET['normal']);
+        return !empty($_GET['normal'])
+            && StaticContainer::get(SystemSettings::class)->allowNormalLogin->getValue();
     }
 }
