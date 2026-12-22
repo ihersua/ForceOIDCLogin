@@ -11,9 +11,9 @@ Make sure `Disable direct login url` is unchecked.
 
 ## Compatibility
 
-Version 6.x targets Matomo 6 (including betas from `6.0.0-b1`) and requires PHP 8.1 or later. For Matomo 5, use ForceOIDCLogin 0.1.2.
+Version 6.x targets Matomo 6 (including betas from `6.0.0-b1`) and requires PHP 8.1 or later. For Matomo 5, use ForceOIDCLogin 0.2.x.
 
-An active, configured RebelOIDC version compatible with Matomo 6 is also required. Updating ForceOIDCLogin does not make an older RebelOIDC release compatible. End-to-end compatibility with Matomo 6 and RebelOIDC has not yet been verified.
+An active, configured RebelOIDC version compatible with Matomo 6 is also required. Updating ForceOIDCLogin does not make an older RebelOIDC release compatible. The OIDC redirect and login of ForceOIDCLogin 6.0.0 were [reported to work](https://github.com/ihersua/ForceOIDCLogin/issues/2) with Matomo 6.0.1 and RebelOIDC 6.0.1. The emergency login of 6.1.0 was tested with Matomo 6.0.1.
 
 The Matomo requirements follow the [official migration guide](https://developer.matomo.org/guides/migrate-matomo-5-to-6).
 
@@ -32,7 +32,7 @@ Before deploying this version, verify the following in a Matomo 6 test installat
 
 - Forces all users to authenticate via OIDC (e.g., Azure AD, Google, Okta).
 - Prevents access to the standard Matomo login form.
-- Provides an emergency login bypass using a URL parameter (`?normal=1`).
+- Provides an emergency login bypass using a URL parameter (`?normal=1`), which can be disabled in the plugin settings.
 - Lightweight and easy to integrate.
 
 ---
@@ -89,6 +89,12 @@ Before deploying this version, verify the following in a Matomo 6 test installat
 - Without the bypass parameter, anonymous visitors can only reach RebelOIDC and the static CSS/JavaScript files that the login page needs.
 - Monitor Matomo access logs for usage of the `?normal` parameter.
 - Ensure the `RebelOIDC` plugin is always active to maintain proper login functionality.
+
+---
+
+## 📝 Release Notes
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
