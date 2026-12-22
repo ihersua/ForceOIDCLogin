@@ -5,9 +5,15 @@
 ## Description
 **ForceOIDCLogin** is a Matomo plugin that enforces exclusive authentication through OpenID Connect (OIDC), disabling the standard username and password login. This plugin is ideal for organizations implementing centralized identity management and Single Sign-On (SSO) solutions.
 
-Only tested with https://plugins.matomo.org/RebelOIDC.
+This plugin integrates with [RebelOIDC](https://plugins.matomo.org/RebelOIDC), the only OIDC plugin it has been tested with.
 
 Make sure `Disable direct login url` is unchecked.
+
+## Compatibility
+
+Version 0.2.x targets Matomo 5 and requires PHP 8.0 or later. For Matomo 6, use ForceOIDCLogin 6.x.
+
+The emergency login of 0.2.0 was tested with Matomo 5.14.3.
 
 ---
 
@@ -15,7 +21,7 @@ Make sure `Disable direct login url` is unchecked.
 
 - Forces all users to authenticate via OIDC (e.g., Azure AD, Google, Okta).
 - Prevents access to the standard Matomo login form.
-- Provides an emergency login bypass using a URL parameter (`?normal=1`).
+- Provides an emergency login bypass using a URL parameter (`?normal=1`), which can be disabled in the plugin settings.
 - Lightweight and easy to integrate.
 
 ---
@@ -51,13 +57,33 @@ Make sure `Disable direct login url` is unchecked.
   https://<your-matomo-domain>/index.php?module=Login&action=login&normal=1
   ```
 
+  This bypass is enabled by default. To disable it, uncheck **Allow emergency login with normal=1** in *Administration > System > General settings > ForceOIDCLogin*. The address then redirects to OIDC like any other.
+
+  If the bypass is disabled and the OIDC provider stops working, nobody can log in. You can enable it again from the server in `config/config.ini.php`, which takes precedence over the value saved in the interface:
+
+  ```ini
+  [ForceOIDCLogin]
+  allowNormalLogin = 1
+  ```
+
+  The form is submitted with `normal=1` in its URL as well, so local Matomo users can log in with their password. The "Lost your password?" flow is not covered by the bypass and still redirects to OIDC.
+
 ---
 
 ## 🛡️ Security Considerations
 
-- Limit the use of the `?normal=1` bypass to specific IP addresses using web server rules or additional security layers.
+- Disable the `?normal=1` bypass in the plugin settings if you do not need it.
+- Otherwise, limit the use of the `?normal=1` bypass to specific IP addresses using web server rules or additional security layers.
+- Such a rule must cover both GET and POST requests and match the decoded parameter name, since `%6Eormal=1` is equivalent to `normal=1`. The bypass is only accepted in the query string, never in a POST body.
+- Without the bypass parameter, anonymous visitors can only reach RebelOIDC and the static CSS/JavaScript files that the login page needs.
 - Monitor Matomo access logs for usage of the `?normal` parameter.
 - Ensure the `RebelOIDC` plugin is always active to maintain proper login functionality.
+
+---
+
+## 📝 Release Notes
+
+See [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
